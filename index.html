@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Odliczanie</title>
+</head>
+<body>
+<h1>Do Nocowanki:</h1>
+<h1 id="licznik"></h1>
+
+<script>
+const dataDocelowa = new Date(2026, 6, 2, 15, 31, 0o0).getTime();
+
+const licznik = setInterval(() => {
+    const teraz = new Date().getTime();
+    const roznica = dataDocelowa - teraz;
+
+    if (roznica <= 0) {
+        clearInterval(licznik);
+        document.getElementById("licznik").textContent = "Już jest nocowanka!!!";
+        return;
+    }
+
+    const dni = Math.floor(roznica / (1000 * 60 * 60 * 24));
+    const godziny = Math.floor((roznica % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minuty = Math.floor((roznica % (1000 * 60 * 60)) / (1000 * 60));
+    const sekundy = Math.floor((roznica % (1000 * 60)) / 1000);
+
+    document.getElementById("licznik").textContent =
+        `${dni} dni ${godziny} godz. ${minuty} min ${sekundy} s`;
+}, 1000);
+</script>
+
+</body>
+</html>
